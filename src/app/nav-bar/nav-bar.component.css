@@ -1,0 +1,191 @@
+/* Navbar Container */
+.navbar {
+  background-color: #ffffff;
+  height: 72px;
+  padding: 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1030;
+}
+
+.navbar .container {
+  height: 100%;
+}
+
+/* Brand/Logo */
+.navbar-brand {
+  padding: 0;
+  margin-right: 2rem;
+}
+
+/* Navigation Links */
+.nav-link {
+  color: #000 !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover, 
+.nav-link.active {
+  color: #FFA500 !important;
+}
+
+/* Toggle Button */
+.navbar-toggler {
+  border: none;
+  padding: 0.5rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+.btn-primary:hover {
+  background-color: #e65c00;
+  transform: translateY(-1px);
+}
+
+.btn-outline-dark {
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+.btn-outline-dark:hover {
+  color: #fff;
+  background-color: #000;
+  transform: translateY(-1px);
+}
+
+/* Close icon for mobile menu */
+.close-icon {
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 0 0.5rem;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+  }
+
+  .navbar-collapse.show {
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
+
+  .nav-link {
+    padding: 0.75rem 1rem !important;
+  }
+
+  .nav-mobile-divider {
+    margin: 1rem 0;
+  }
+
+  .nav-mobile-btns {
+    margin-top: 1rem;
+  }
+
+  .nav-mobile-btns .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 992px) {
+  .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto;
+  }
+}
+
+
+/* Add these styles to your existing CSS */
+.dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    min-width: 280px;
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown-item h6 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.dropdown-item small {
+    font-size: 0.8rem;
+}
+
+.dropdown-item i {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    width: 24px;
+    text-align: center;
+}
+
+@media (max-width: 991.98px) {
+    .dropdown-menu {
+        border: none;
+        box-shadow: none;
+        padding-left: 2rem;
+    }
+    
+    .dropdown-item {
+        padding: 0.5rem 1rem;
+    }
+}
+  

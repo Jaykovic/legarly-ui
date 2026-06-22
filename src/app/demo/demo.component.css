@@ -1,0 +1,123 @@
+.text-orange {
+  color: var(--primary-color);
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-floating > label {
+  color: #6c757d;
+}
+
+.form-control, .form-select {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(255, 115, 0, 0.25);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #e65c00;
+  border-color: #e65c00;
+  transform: translateY(-2px);
+}
+
+/* Responsive Styles */
+@media (max-width: 991.98px) {
+  .display-4 {
+    font-size: 2.5rem;
+  }
+  
+  .lead {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .display-4 {
+    font-size: 2rem;
+  }
+  
+  .form-card {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+.select-container {
+  position: relative;
+}
+
+.custom-select {
+  height: 58px !important;
+  line-height: 1.25;
+  padding-top: 1.625rem;
+  padding-bottom: 0.625rem;
+}
+
+/* Mobile styles */
+@media (max-width: 767px) {
+  .form-select {
+    max-width: 100%;
+    width: 100%;
+  }
+  
+  .select-container select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Fix placeholder alignment */
+.form-select option[value=""][disabled] {
+  color: #6c757d;
+}
+
+.form-select {
+  padding-left: 0.75rem;
+}
+
+/* Custom dropdown arrow */
+.form-select {
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+/* Ensure dropdown stays within viewport */
+.form-select option {
+  max-width: 100%;
+  white-space: normal;
+  word-wrap: break-word;
+}

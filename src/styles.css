@@ -1,0 +1,65 @@
+/* You can add global styles to this file, and also import other style files */
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Root Variables ===== */
+:root {
+  --primary-color: #18295c; /* dark blue */
+  --dark-color: #000000; /* Black */
+  --light-color: #ffffff;
+  --text-color: #333333;
+  --font-family: 'Arial', sans-serif;
+}
+
+/* ===== Body and Main Settings ===== */
+body {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background-color: var(--light-color);
+  line-height: 1.6;
+  padding-top: 72px; /* Height of the fixed navbar */
+}
+
+/* ===== Global Container ===== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ===== Headings ===== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--dark-color);
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: var(--dark-color);
+  color: var(--light-color);
+  padding: 40px 0;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991px) {
+  .container {
+    width: 95%;
+  }
+}
+
+* {
+  transition: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+  
+
+ 

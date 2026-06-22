@@ -1,0 +1,92 @@
+<!-- Navbar Component -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand" routerLink="/">
+        <img src="assets/legarly_logo_dark.png" alt="Legarly Logo" height="40">
+      </a>
+  
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler border-0" type="button" (click)="toggleMenu()">
+        <span *ngIf="!isMenuOpen" class="navbar-toggler-icon"></span>
+        <span *ngIf="isMenuOpen" class="close-icon" style="font-size:2rem;line-height:1;">&times;</span>
+      </button>
+  
+      <!-- Navbar Links -->
+      <div class="collapse navbar-collapse" [class.show]="isMenuOpen" id="navbarNav">
+        <!-- Centered Navigation Links -->
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <!-- <li class="nav-item">
+                <a class="nav-link text-dark fw-medium px-3" routerLink="/about">About</a>
+            </li> -->
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-medium px-3" href="#features">Features</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-medium px-3" routerLink="/pricing">Pricing</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link text-dark fw-medium px-3 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Resources
+                </a>
+                <div class="dropdown-menu">
+                    <div class="dropdown-grid p-2">
+                        <a class="dropdown-item" href="assets/documents/CaseStudy.pdf" target="_blank" rel="noopener">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-file-alt me-2 text-primary"></i>
+                                <div>
+                                    <h6 class="mb-0">Case Studies</h6>
+                                    <small class="text-muted">Success stories from our clients</small>
+                                </div>
+                            </div>
+                        </a>
+                        <a class="dropdown-item" href="assets/documents/RevolutionisingLegal.pdf" target="_blank" rel="noopener">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-book me-2 text-primary"></i>
+                                <div>
+                                    <h6 class="mb-0">Whitepapers</h6>
+                                    <small class="text-muted">In-depth research and insights</small>
+                                </div>
+                            </div>
+                        </a>
+                        <a class="dropdown-item" href="assets/documents/legarlybrochure.pdf" target="_blank" rel="noopener">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-question-circle me-2 text-primary"></i>
+                                <div>
+                                    <h6 class="mb-0">Brochure</h6>
+                                    <small class="text-muted">Your quick overview</small>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-dark fw-medium px-3" routerLink="/contact">Contact</a>
+            </li>
+        </ul>
+
+        <!-- Divider and Buttons for mobile view -->
+        <div class="nav-mobile-divider d-lg-none w-100 mb-3"><hr></div>
+        <div class="d-lg-none w-100 nav-mobile-btns">
+          <div class="row gx-2 align-items-stretch">
+            <div class="col-6 d-flex">
+              <a class="btn btn-outline-dark btn-lg flex-fill" href="https://console.legarly.com/authwall" 
+              target="_blank">Sign In</a>
+            </div>
+            <div class="col-6 d-flex">
+              <a class="btn btn-primary btn-lg flex-fill" routerLink="/demo">Request Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-aligned Buttons for desktop view -->
+        <div class="d-none d-lg-flex align-items-center">
+          <a class="btn btn-outline-dark btn-lg me-2" href="https://console.legarly.com/authwall" 
+          target="_blank">Sign In</a>
+          <a class="btn btn-primary btn-lg" routerLink="/demo">Request Demo</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  

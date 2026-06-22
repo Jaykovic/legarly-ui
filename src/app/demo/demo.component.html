@@ -1,0 +1,180 @@
+<section class="demo-section py-5">
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold mb-4">Request a Demo</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 700px;">
+        Experience Legarly's powerful features firsthand with a personalized demonstration
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="row mb-5">
+      <div class="col-md-4 mb-4">
+        <div class="feature-card p-4 h-100">
+          <div class="feature-icon mb-3">
+            <i class="fas fa-laptop text-orange fa-2x"></i>
+          </div>
+          <h3 class="h5 fw-bold">Live Walkthrough</h3>
+          <p class="text-muted mb-0">Get an interactive, step-by-step demonstration of Legarly's key features.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-card p-4 h-100">
+          <div class="feature-icon mb-3">
+            <i class="fas fa-cogs text-orange fa-2x"></i>
+          </div>
+          <h3 class="h5 fw-bold">Tailored Experience</h3>
+          <p class="text-muted mb-0">See how Legarly fits into your firm's workflow based on your specific needs.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="feature-card p-4 h-100">
+          <div class="feature-icon mb-3">
+            <i class="fas fa-comments text-orange fa-2x"></i>
+          </div>
+          <h3 class="h5 fw-bold">Q&A Session</h3>
+          <p class="text-muted mb-0">Ask our experts any questions about Legarly's features, pricing, and implementation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Request Form -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="form-card p-4 p-md-5">
+          <form [formGroup]="demoForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="firstName" formControlName="firstName" placeholder="First Name"
+                    [ngClass]="{'is-invalid': isFieldInvalid('firstName')}">
+                  <label for="firstName">First Name</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('firstName')">
+                    {{ getErrorMessage('firstName') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="lastName" formControlName="lastName" placeholder="Last Name"
+                    [ngClass]="{'is-invalid': isFieldInvalid('lastName')}">
+                  <label for="lastName">Last Name</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('lastName')">
+                    {{ getErrorMessage('lastName') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="email" formControlName="email" placeholder="Email"
+                    [ngClass]="{'is-invalid': isFieldInvalid('email')}">
+                  <label for="email">Work Email</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('email')">
+                    {{ getErrorMessage('email') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="tel" class="form-control" id="phone" formControlName="phone" placeholder="Phone"
+                    [ngClass]="{'is-invalid': isFieldInvalid('phone')}">
+                  <label for="phone">Phone Number</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('phone')">
+                    {{ getErrorMessage('phone') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="company" formControlName="company" placeholder="Company"
+                    [ngClass]="{'is-invalid': isFieldInvalid('company')}">
+                  <label for="company">Company Name</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('company')">
+                    {{ getErrorMessage('company') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating select-container">
+                  <select class="form-select custom-select" id="country" formControlName="country"
+                    [ngClass]="{'is-invalid': isFieldInvalid('country')}">
+                    <option value="" selected disabled>Select country...</option>
+                    <option *ngFor="let country of countries" [value]="country">{{ country }}</option>
+                  </select>
+                  <label for="country">Country</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('country')">
+                    {{ getErrorMessage('country') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating select-container">
+                  <select class="form-select custom-select" id="firmSize" formControlName="firmSize"
+                    [ngClass]="{'is-invalid': isFieldInvalid('firmSize')}">
+                    <option value="" selected disabled>Select firm size...</option>
+                    <option *ngFor="let size of firmSizes" [value]="size">{{ size }}</option>
+                  </select>
+                  <label for="firmSize">Firm Size</label>
+                  <div class="invalid-feedback" *ngIf="isFieldInvalid('firmSize')">
+                    {{ getErrorMessage('firmSize') }}
+                  </div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="message" formControlName="message" style="height: 100px"
+                    placeholder="Message"></textarea>
+                  <label for="message">Additional Information</label>
+                </div>
+              </div>
+              <div id="captcha-container"></div>
+
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="demoForm.invalid || isSubmitting">
+                  <span *ngIf="!isSubmitting">Request Demo</span>
+                  <span *ngIf="isSubmitting">
+                    <i class="fas fa-spinner fa-spin me-2"></i>Submitting...
+                  </span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- toaster -->
+ <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100">
+  <div
+    class="toast align-items-center text-white bg-success border-0"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+    #successToast
+  >
+    <div class="d-flex">
+      <div class="toast-body">
+        Demo request submitted successfully
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+
+  <div
+    class="toast align-items-center text-white bg-danger border-0"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+    #errorToast
+  >
+    <div class="d-flex">
+      <div class="toast-body">
+        Something went wrong. Please try again.
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
